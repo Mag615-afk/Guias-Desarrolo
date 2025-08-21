@@ -1,68 +1,62 @@
-import 'package:flutter/material.dart';
+import 'dart:io';
 
-void main() {
-  runApp(const MyApp());
-}
+import 'package:flutter/material.dart';
+import 'package:guias/screens/home_screen.dart'; //Material app
+void main() => runApp(const MyApp()); //primera llamada de la app
 
 class MyApp extends StatelessWidget {
+  //statelesswidget 'clase dinamica'
   const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'My APP',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 57, 146, 121)),
-      ),
-      home: const MyHomePage(title: 'MY APP'),
+    //hacer wrap del container
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false, //widget constante
+      title: "Libro de Las Plantas",
+      home: PlantsBook(), // MaterialApp
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
+class PlantsBook extends StatelessWidget {
+  const PlantsBook({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
-      ),
-      body: Container(
-        color: Colors.purple[100], // LILA CLARO
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              const Text('HOLA MUNDO:'),
-              Text(
-                '$_counter',
-                style: Theme.of(context).textTheme.headlineMedium,
+    return DefaultTabController(
+      length: 4,
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.amber.shade300,
+          title: Text('Medicina Natural',
+            style: TextStyle(color: Color.fromARGB(255, 8, 8, 8)),
+          ), 
+          bottom: TabBar(
+            indicatorColor: Colors.blue,
+            labelColor: Colors.white,
+            unselectedLabelColor: Colors.white,
+            tabs: [
+              Tab(
+                icon: Icon(Icons.home),
+                text: 'Home',
+              ),
+              Tab(
+                icon: Icon(Icons.question_mark),
+                text: 'Question',
+              ),
+              Tab(
+                icon: Icon(Icons.people),
+                text: 'People',
+              ),
+              Tab(
+                icon: Icon(Icons.info),
+                text: 'Info',
               ),
             ],
-          ),
+          ), 
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), 
     );
   }
 }
